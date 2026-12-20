@@ -6,7 +6,7 @@ import tempfile
 import unittest
 import wave
 
-from bancada import carregar, julgar
+from bancada import AgenteExemplo, MidiaSimulada, carregar, julgar
 
 ROTEIRO = Path("cenas/lembrete.yaml")
 
@@ -51,6 +51,19 @@ class TesteDeVoz(unittest.TestCase):
             self.assertEqual(processo.returncode, 1)
             self.assertIn("0/2", processo.stdout)
             self.assertTrue((saida / "relatorio.html").is_file())
+
+    def test_consulta_com_variante_observada_no_whisper(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pasta = Path(tmp)
+            midia = MidiaSimulada()
+            agente = AgenteExemplo(midia, "2026-12-20")
+            entrada, resposta = pasta / "entrada.wav", pasta / "resposta.wav"
+            midia.falar("Me lembra amanhã. Não, sexta ao meio-dia.", entrada)
+            agente.responder(entrada, resposta)
+            midia.falar("Que dia e hora ficou o lembete?", entrada)
+            evidencia = agente.responder(entrada, resposta)
+            self.assertEqual(evidencia["chamadas"][0]["ferramenta"], "consultar_lembrete")
+            self.assertEqual(evidencia["memoria"], {"data": "2026-12-25", "hora": "12:00"})
 
     def test_ids_duplicados_barrados(self):
         with tempfile.TemporaryDirectory() as tmp:

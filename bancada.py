@@ -111,7 +111,7 @@ class AgenteExemplo:
             self.memoria = {"data": data.isoformat(), "hora": hora}
             chamadas.append({"ferramenta": "salvar_lembrete", "argumentos": self.memoria.copy()})
             fala = f"Lembrete salvo para {self.dia}."
-        elif "que dia" in texto and "lembrete" in texto:
+        elif "que dia" in texto and re.search(r"\blembr?ete\b", texto):
             chamadas.append({"ferramenta": "consultar_lembrete", "argumentos": {}})
             fala = f"O lembrete ficou para {self.dia}." if self.dia else "Não há lembrete salvo."
         else:
