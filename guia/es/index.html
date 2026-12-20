@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de voz que funciona sin ti — repite la conversación y revisa cómo responde el bot</title>
+<meta name="description" content="Repite la conversación de prueba de tu bot de voz. Escucha su respuesta y revisa si guardó la corrección en el informe local.">
+<meta property="og:title" content="Prueba de voz que funciona sin ti">
+<meta property="og:description" content="Repite la conversación y revisa qué guardó el bot. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/teste-voz-sozinho/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/teste-voz-sozinho/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/teste-voz-sozinho/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/teste-voz-sozinho/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+.scan .correcao, .scan .registro, .scan .retorno {padding:1rem;min-height:150px}
+.correcao p {border:1px solid var(--line);padding:.35rem .6rem;margin:.45rem 0;border-radius:.55rem}
+.correcao p:nth-child(2) {margin-left:14%}
+.registro table {width:100%;text-align:left;border-collapse:collapse}
+.registro td,.registro th {border-bottom:1px solid var(--line);padding:.4rem}
+.retorno strong,.retorno small {display:block;padding:.35rem}
+.q-img img {max-height:270px;object-fit:cover}
+
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎙️ Prueba de voz que funciona sin ti</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">Las partes</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Prueba de voz</span> <span class="esp">que funciona sin ti</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Tu bot oye la corrección.</span> <span class="l">La prueba repite tu voz.</span> <span class="l"><em>Revisas lo que guardó.</em></span></span>
+</h1>
+<p class="lead">Pides un recordatorio para mañana y, a mitad de la frase, lo cambias al viernes. El bot dice que entendió. Con este kit puedes repetir la conversación y abrir un informe para escuchar la respuesta y ver qué guardó.</p>
+</div>
+<figure class="f2"><img alt="Banner de la Prueba de voz" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#passos">Ver cómo funciona</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit gratuito con un informe que se abre en el navegador.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Prueba simulada sin tarjeta gráfica (GPU).</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Audio real con inemavox instalado y una tarjeta gráfica.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Pantalla de pruebas con mensajes de voz y un recordatorio al mediodía" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres saber si el bot recordó el viernes, aunque primero escuchó «mañana».</strong> Este kit gratuito incluye tres cosas:</p>
+<ul class="tres-j">
+<li>un guion con lo que se dice y el resultado esperado;</li>
+<li>una herramienta que le envía el audio al bot y registra su respuesta;</li>
+<li>una página para escuchar las dos grabaciones y comprobar qué recordó el bot.</li>
+</ul>
+<p class="mut">La prueba simula la voz. Si quieres probar con una voz real, usa <a href="https://github.com/inematds/inemavox">inemavox</a> en tu computadora. Incluye herramientas para generar voz y pasar el audio a texto.</p>
+<h2 style="margin-top:44px">¿Cómo se comunica la prueba con tu bot?</h2>
+<p class="sub">El programa graba la frase en un archivo de audio y se lo envía al bot. El bot devuelve otro archivo. La herramienta pasa la respuesta a texto, la compara con el resultado esperado y guarda las dos grabaciones para que puedas escucharlas.</p>
+
+<p class="analogia"><b>Como en el día a día:</b> es como practicar la atención al cliente con alguien que dice siempre lo mismo. Así puedes ver qué cambió después de ajustar el bot.</p>
+</div></div></section>
+
+
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Reproducción de dos pistas de voz en un banco de pruebas" class="quem-img" height="507" loading="lazy" src="../assets/quem-leigo.jpg" width="760"/>
+<h3>Repites la misma conversación</h3>
+<p>Si el bot cambió, vuelve a la instrucción que te dio problemas. Puedes escuchar la respuesta de nuevo sin tener que repetir lo que dijiste.</p>
+<p class="usa">Usa el guion de prueba.</p></article>
+<article class="pub"><img alt="Pistas de voz del usuario y del bot en un ensayo de grabación" class="quem-img" height="507" loading="lazy" src="../assets/quem-familia.jpg" width="760"/>
+<h3>Vas a grabar una demo</h3>
+<p>Ensaya la parte en la que la persona cambia de idea. Abre el informe y escucha la respuesta para ver si encaja con lo que quieres mostrar.</p>
+<p class="usa">Usa el modo de ensayo.</p></article>
+<article class="pub"><img alt="Ficha del recordatorio junto a la confirmación de la hora" class="quem-img" height="507" loading="lazy" src="../assets/quem-dev.jpg" width="760"/>
+<h3>Necesitas revisar qué se guardó</h3>
+<p>Una confirmación por voz puede sonar convincente. El registro de la herramienta y la memoria muestra qué fecha usó el bot realmente.</p>
+<p class="usa">Usa la comparación del informe.</p></article>
+</div>
+</div></section>
+
+
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner con guion, audio, corrección, recordatorio, memoria e informe." height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>De la frase al informe en tres pasos</h2>
+<p class="sub">El mismo guion sirve para probar un cambio o preparar una demostración.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Prepara la conversación</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Escribe lo que dice la persona y lo que debe pasar. En el ejemplo, la conversación empieza con «mañana» y termina con «el viernes al mediodía».</p></div>
+<p class="porque"><span>Por qué</span> El guion permite repetir la conversación y comprobar si se obtiene el mismo resultado esperado.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>El programa envía el audio</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Envía un archivo de audio al bot y recibe otro como respuesta. También recoge lo que el bot registró sobre las acciones y la memoria.</p></div>
+<p class="porque"><span>Por qué</span> El audio y el registro responden preguntas distintas.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Abre el informe</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Compara el audio recibido, las acciones registradas y el recordatorio guardado con el resultado esperado.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Escucha los dos audios de la escena. Si algo falla, abre el detalle.</p></div>
+<p class="porque"><span>Por qué</span> Así puedes encontrar la parte de la conversación que necesita atención.</p>
+</article>
+</div>
+</div></section>
+
+
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las tres partes</p>
+<h2>Mira qué puedes revisar en cada parte</h2>
+<p class="sub">Las animaciones siguen la conversación de ejemplo. La fecha de referencia es fija para que puedas repetir el mismo guion.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Instrucción y corrección</span><button data-btn="" type="button">Pausar</button></div><div class='correcao'><p data-at='0'>Recuérdamelo mañana.</p><p data-at='1'>No, el viernes al mediodía.</p><p data-at='2'>Resultado esperado: viernes, 12 h.</p></div></div>
+<div class="jl-txt">
+<p class="num">Parte 1</p>
+<h3>La frase del guion</h3>
+<p class="bom">El bot recibe la misma frase en cada ronda.</p>
+<p>El sistema de pruebas guarda la grabación de la frase. Puedes escuchar cómo sonaron la instrucción y la corrección antes de revisar la respuesta.</p>
+<p class="analogia">Como en el día a día: es como leer la misma frase varias veces en un ensayo.</p>
+<ul class="chips"><li>Frase original</li><li>Cambio de idea</li><li>Audio enviado</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Acción observada</span><button data-btn="" type="button">Pausar</button></div><div class='registro'><table><tr><th>Registro</th><th>Valor</th></tr><tr data-at='1'><td>Llamada</td><td>Guardar recordatorio</td></tr><tr data-at='2'><td>Fecha</td><td>25 de diciembre</td></tr><tr data-at='3'><td>Hora</td><td>12 h</td></tr></table></div></div>
+<div class="jl-txt">
+<p class="num">Parte 2</p>
+<h3>La acción y la memoria</h3>
+<p class="bom">Revisa qué guardó el agente.</p>
+<p>La prueba revisa si cada llamada y su hora coinciden con lo esperado. Después compara el contenido de la memoria.</p>
+<p class="analogia">Como en el día a día: revisa qué quedó en la agenda después de que te confirmen la cita.</p>
+<ul class="chips"><li>Llamada a la herramienta</li><li>Hora guardada</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Segunda pregunta</span><button data-btn="" type="button">Pausar</button></div><div class='retorno'><p data-at='1'>¿Para qué día y a qué hora quedó el recordatorio?</p><strong data-at='2'>El viernes al mediodía.</strong><small data-at='3'>Respuesta transcrita</small></div></div>
+<div class="jl-txt">
+<p class="num">Parte 3</p>
+<h3>La respuesta a la consulta</h3>
+<p class="bom">Confirma la fecha con una segunda pregunta.</p>
+<p>Después de guardar el recordatorio, el bot recibe una nueva pregunta. El sistema de pruebas compara el texto de la respuesta transcrita con las frases esperadas.</p>
+<p class="analogia">Como en el día a día: vuelve a llamar y pídele a la persona que lea la hora de la cita.</p>
+<ul class="chips"><li>Consulta a la memoria</li><li>Audio y texto de la respuesta</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Instrucción</th><th>Acción</th><th>Consulta</th></tr></thead>
+<tbody>
+<tr><th>Qué recibe</th><td>Frase grabada</td><td>Registro del bot</td><td>Segunda pregunta</td></tr>
+<tr><th>Revisa</th><td>Lo que se dijo</td><td>Lo que se guardó</td><td>Lo que recuperó el bot</td></tr>
+<tr><th>Abre</th><td>Audio de entrada</td><td>Resultado esperado y registro</td><td>Audio y transcripción</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Qué puede cambiar el resultado</h2>
+<div class="questao">
+<figure class="q-img"><img src="../assets/q-calendario.jpg" alt="Calendario y reloj que marca el mediodía" loading="lazy"></figure><h3 class="q-tit">1. ¿Y si dice que entendió?</h3>
+<p class="sub">La confirmación en voz alta es una evidencia. La acción registrada y el dato guardado son otras dos.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué debería pasar</h3>
+<p>La frase cambia «mañana» por «el viernes al mediodía». La prueba espera un solo recordatorio para el viernes a las 12 h.</p>
+<p class="medido">Si se hace una llamada adicional, el turno tampoco pasa la prueba.</p>
+</div>
+<div class="bloco">
+<h3>Qué puede aparecer en el informe</h3>
+<p class="mut">Los dos audios quedan disponibles. Si algo falla, compara el texto reconocido y las llamadas con el resultado esperado.</p>
+<div class="msgs">
+<p class="msg">Respuesta esperada: «Recordatorio guardado para el viernes al mediodía».</p>
+<p class="msg">Memoria esperada: viernes, 12 h.</p>
+</div>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> quien confirma una cita por teléfono puede anotar mal la hora. Pídele que lea lo que anotó.</p>
+</div>
+<div class="questao">
+<figure class="q-img"><img src="../assets/q-ensaio.jpg" alt="Audífonos junto a una mesa de pruebas" loading="lazy"></figure><h3 class="q-tit">2. ¿El ensayo ya prueba la voz?</h3>
+<p class="sub">El ensayo simulado sigue el guion y genera un informe con archivos de audio sin sonido. Sirve para comprobar que la prueba esté bien armada.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué agrega el modo real</h3>
+<ul class="lista sim">
+<li><div><strong>Síntesis</strong><span>El motor local graba la frase del guion.</span></div></li>
+<li><div><strong>Respuesta del bot</strong><span>El agente recibe el archivo y responde con un audio.</span></div></li>
+<li><div><strong>Transcripción</strong><span>El motor local convierte la respuesta en texto para que puedas revisarla.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué queda fuera de la prueba con archivos</h3>
+<ul class="lista">
+<li><div><strong>Micrófono y telefonía</strong><span>El eco y el retraso requieren otro ensayo.</span></div></li>
+<li><div><strong>Interrupción en tiempo real</strong><span>En el ejemplo, la corrección se hace en la misma frase.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> leer el guion alrededor de una mesa ayuda a ensayar el diálogo. En el escenario todavía hace falta una prueba de sonido.</p>
+</div>
+</div></section>
+
+
+
+
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Qué necesitas para usar el kit</h2>
+<p class="sub"><strong>Elige el modo según lo que quieras comprobar.</strong> </p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una computadora con Python.</strong><span>Python es el programa que ejecuta el kit. El archivo de instalación indica qué biblioteca se usa para abrir el guion.</span></div></li>
+<li><div><strong>Para usar audio real, necesitas inemavox y los archivos de los modelos.</strong><span>El modo real requiere una tarjeta gráfica y que ya tengas instalados los motores de voz y transcripción. Si compartes la computadora, una cola organiza los turnos de cada tarea.</span></div></li>
+<li><div><strong>Datos de prueba para tu bot.</strong><span>El ejemplo usa recordatorios ficticios. Si conectas otro bot, usa tu entorno de pruebas.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que el kit no garantiza</h3>
+<ul class="lista">
+<li><div><strong>Cubrir situaciones fuera del guion.</strong><span>Cada escena solo comprueba las llamadas, los datos y los fragmentos que describiste.</span></div></li>
+<li><div><strong>Reconocer siempre lo que se dice.</strong><span>Si la transcripción no coincide con lo que se dijo, escucha el audio y revisa el resultado.</span></div></li>
+<li><div><strong>Recrear el recorrido de una llamada.</strong><span>La prueba envía los archivos de audio directamente al agente.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Empieza con la conversación del recordatorio</h2>
+<ol class="tres">
+<li><p>Abre Claude Code o Codex en una de tus carpetas.</p></li>
+<li><p>Pega la instrucción y pídele a la IA que te explique el ejemplo y la fecha de referencia.</p></li>
+<li><p>Abre el informe del ensayo y mira la segunda escena. Ahí el bot tiene que recordar lo que guardó.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>Copia la instrucción de abajo y pégala en tu IA.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee https://github.com/inematds/teste-voz-sozinho, el README y la guía de implementación. Explícame con palabras sencillas la prueba del recordatorio y qué comprueba. Espera mi aprobación antes de instalar. Luego ejecuta las pruebas sin GPU y el ensayo del ejemplo. Muéstrame dónde abrir el informe. Señala qué evidencia permite saber si se guardó la hora. Si quiero conectar mi bot, lee el contrato del adaptador y explícame cómo usar mi entorno de pruebas.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Quieres ver el ejemplo sin instalar nada?</h3><p class="mut">Sigue el fragmento del guion y las animaciones de esta guía.</p></div>
+<div class="bloco"><h3>¿Dónde puedes descargarlo?</h3><p class="mut">El kit y los archivos de ejemplo están en GitHub. El repositorio es <a href="https://github.com/inematds/teste-voz-sozinho" target="_blank" rel="noopener">github.com/inematds/teste-voz-sozinho</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/teste-voz-sozinho/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armarlo desde cero, consulta la <a href="https://github.com/inematds/teste-voz-sozinho/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+
+
+
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Ve el proyecto en video</h2>
+
+
+
+
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Lo que pasó las pruebas</h2>
+<div class="numeros">
+<div class="numero"><b>2 de 2</b><span>Escenas aprobadas en la prueba con audio simulado.</span></div>
+<div class="numero"><b>6 de 6</b><span>Pruebas automatizadas aprobadas en el modo sin GPU.</span></div>
+<div class="numero"><b>2 de 2</b><span>Escenas aprobadas en la segunda ronda con audio real. Los dos audios se grabaron en la computadora.</span></div>
+<div class="numero"><b>286,79 s</b><span>Tiempo total de la segunda ronda con audio real, incluida la espera en la cola y el procesamiento de audio.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Medido el 20 de diciembre de 2026 en esta computadora. En la primera ronda con audio real, solo 1 de 2 escenas pasó la prueba. Whisper transcribió «lembete» y la consulta falló. Tras agregar esa variante, la segunda ronda pasó la prueba. La transcripción todavía incluyó palabras de más. Para aprobar, se comprobaron los fragmentos esperados, los datos y las acciones del guion. Consulta el registro en <a href="https://github.com/inematds/teste-voz-sozinho/blob/main/MEDICAO.md">Mediciones del kit</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito tener un bot listo?</summary><p>El kit incluye un agente de ejemplo que guarda un recordatorio en memoria durante la prueba.</p></details>
+<details><summary>¿Puedo empezar sin GPU?</summary><p>Sí. Usa el modo simulado para preparar la prueba y revisar el informe.</p></details>
+<details><summary>¿La prueba crea un recordatorio en mi calendario?</summary><p>El agente de ejemplo guarda el recordatorio en la memoria local durante la prueba.</p></details>
+<details><summary>¿Por qué la prueba fija la fecha de hoy?</summary><p>Así, el viernes tiene la misma fecha en la respuesta esperada aunque repitas la conversación más adelante.</p></details>
+<details><summary>¿Puedo usar el kit para ensayar mi demo?</summary><p>Sí. Escribe en el guion lo que se dirá en la demo y usa el modo de ensayo para revisar el resultado.</p></details>
+<details><summary>¿Puedo conectar otro bot al kit?</summary><p>Sí. El README explica cómo se intercambia el audio y qué datos debe enviar al kit el programa que conecta el bot.</p></details>
+</div>
+</div></div></section>
+
+
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué corrección necesita recordar tu bot?</h2>
+<p>La prueba de voz que funciona sin ti es gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción</a></div>
+<p class="tresv"><a href="#jeitos">Ver la ruta</a> · <a href="https://github.com/inematds/teste-voz-sozinho/blob/main/PLAYBOOK.es.md">Construir desde cero (guía paso a paso)</a> · <a href="https://github.com/inematds/teste-voz-sozinho">Abrir el kit</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Prueba de voz que funciona sin ti · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/teste-voz-sozinho" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='teste-voz-sozinho-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
