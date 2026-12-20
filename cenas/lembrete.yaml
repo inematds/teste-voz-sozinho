@@ -1,0 +1,18 @@
+hoje: '2026-12-20'
+cenas:
+  - id: correcao
+    fala: 'Me lembra amanhã… não, sexta ao meio-dia.'
+    espera:
+      chamadas:
+        - ferramenta: salvar_lembrete
+          argumentos: {data: '2026-12-25', hora: '12:00'}
+      memoria: {data: '2026-12-25', hora: '12:00'}
+      resposta: ['sexta', 'meio-dia']
+  - id: memoria
+    fala: 'Que dia e hora ficou o lembrete?'
+    espera:
+      chamadas:
+        - ferramenta: consultar_lembrete
+          argumentos: {}
+      memoria: {data: '2026-12-25', hora: '12:00'}
+      resposta: ['sexta', 'meio-dia']

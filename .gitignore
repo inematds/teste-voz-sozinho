@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+rodadas/
+*.codex.log
