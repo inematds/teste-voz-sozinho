@@ -70,10 +70,10 @@ class Inemavox:
 
     def executar(self, comando):
         ambiente = {**os.environ, "HF_HUB_OFFLINE": "1", "FILA_ROTINA": "0",
-                    "CHATTERBOX_PYTHON": str(self.python)}
+                    "CHATTERBOX_PYTHON": str(self.python), "GPU_ESPERA_MIN": "15"}
         subprocess.run([str(self.fila), "gpu", "teste-voz-sozinho", "--",
                         "timeout", "180", str(self.python), *map(str, comando)],
-                       check=True, timeout=300, env=ambiente, stdout=sys.stderr)
+                       check=True, timeout=1110, env=ambiente, stdout=sys.stderr)
 
     def falar(self, texto, arquivo):
         pasta = arquivo.with_suffix("")
