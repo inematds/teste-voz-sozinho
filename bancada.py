@@ -66,14 +66,17 @@ class Inemavox:
         self.raiz = args.inemavox.resolve(strict=True)
         self.python = args.python_vox.resolve(strict=True)
         self.modelo = args.whisper.resolve(strict=True)
-        self.fila = args.fila_gpu.resolve(strict=True)
+        self.fila = args.fila_gpu.resolve(strict=True) if args.fila_gpu else None
 
     def executar(self, comando):
         ambiente = {**os.environ, "HF_HUB_OFFLINE": "1", "FILA_ROTINA": "0",
                     "CHATTERBOX_PYTHON": str(self.python), "GPU_ESPERA_MIN": "15"}
-        subprocess.run([str(self.fila), "gpu", "teste-voz-sozinho", "--",
-                        "timeout", "180", str(self.python), *map(str, comando)],
-                       check=True, timeout=1110, env=ambiente, stdout=sys.stderr)
+        trabalho = [str(self.python), *map(str, comando)]
+        if self.fila:
+            trabalho = [str(self.fila), "gpu", "teste-voz-sozinho", "--",
+                        "timeout", "180", *trabalho]
+        subprocess.run(trabalho, check=True, timeout=1110 if self.fila else 180,
+                       env=ambiente, stdout=sys.stderr)
 
     def falar(self, texto, arquivo):
         pasta = arquivo.with_suffix("")
@@ -232,8 +235,8 @@ def main():
     args = parser.parse_args()
     try:
         roteiro = carregar(args.roteiro)
-        if args.real and not all((args.inemavox, args.python_vox, args.whisper, args.fila_gpu)):
-            raise ValueError("Modo real exige --inemavox, --python-vox, --whisper e --fila-gpu.")
+        if args.real and not all((args.inemavox, args.python_vox, args.whisper)):
+            raise ValueError("Modo real exige --inemavox, --python-vox e --whisper.")
         if args.agent_cmd is not None and (not args.agent_cmd or not args.real):
             raise ValueError("--agent-cmd exige um comando e o modo real.")
         midia = Inemavox(args) if args.real else MidiaSimulada()
