@@ -10,6 +10,26 @@ Un banco de pruebas para quienes crean bots de voz y necesitan repetir una conve
 
 **Tres perspectivas** · [Hoja de ruta en la guía](https://inematds.github.io/teste-voz-sozinho/guia/es/) · [Manual de implementación](PLAYBOOK.es.md) · Kit en este repositorio.
 
+## Qué incluye el kit
+
+Este kit te ayuda a repetir la misma conversación con tu bot de voz después de cada cambio y ver si guardó la información correcta. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Sistema de pruebas](bancada.py)**: le pasa cada frase al bot, en un archivo de audio, y compara las acciones, la memoria y la respuesta con el resultado esperado.
+- **[Modo ensayo, sin tarjeta gráfica](bancada.py)**: simula la conversación con audios en silencio y textos ya preparados, para que conozcas el flujo antes de usar voz.
+- **[Modo con audio real](bancada.py)**: usa inemavox ya instalado en tu computadora para generar la voz y pasar a texto la respuesta del bot.
+- **[Informe de cada ronda](bancada.py)**: muestra escena por escena si pasó o falló, con el motivo, la transcripción, el tiempo y los dos audios para escuchar.
+- **[Conexión con tu bot](bancada.py)**: llama, en el modo real, a un programa tuyo que le lleva el audio al bot y devuelve la respuesta, las acciones y la memoria.
+- **[Guion de recordatorio](cenas/lembrete.yaml)**: trae una conversación de dos frases, con una corrección de fecha y el resultado esperado, para copiar y adaptar.
+
+**Qué más incluye**
+
+- **[Bot de ejemplo](bancada.py)**: responde al guion de recordatorio con reglas fijas, para que pruebes el sistema de pruebas antes de conectar tu bot.
+- **[Guía de construcción](PLAYBOOK.es.md)**: enseña a armar el sistema de pruebas desde una carpeta vacía, con dos instrucciones listas para copiar en tu IA.
+- **[Pruebas automáticas](tests/test_bancada.py)**: comprueban si el sistema de pruebas detecta una fecha equivocada, una acción repetida y escenas con nombre duplicado, sin tarjeta gráfica.
+- **[Rondas medidas](MEDICAO.md)**: muestra el resultado y el tiempo de dos rondas con audio real, incluida la que falló y lo que se corrigió.
+
 ## El proceso, de principio a fin
 
 1. 🧠 Clona el repositorio e instala PyYAML en un entorno virtual.

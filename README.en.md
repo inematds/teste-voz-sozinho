@@ -10,6 +10,26 @@ A test harness for voice bot developers who need to replay a conversation after 
 
 **Three views** · [Roadmap in the guide](https://inematds.github.io/teste-voz-sozinho/guia/en/) · [Build playbook](PLAYBOOK.en.md) · Kit in this repository.
 
+## What’s in the kit
+
+This kit helps you repeat the same conversation with your voice bot after every change and check that it remembered the right information. Here’s what you get:
+
+**The main parts**
+
+- **[Test tool](bancada.py)**: sends each line to the bot as an audio file and compares the actions, memory, and reply with what you expected.
+- **[Rehearsal mode, no graphics card](bancada.py)**: simulates the conversation with silent audio files and ready-made text, so you can learn the flow before using a voice.
+- **[Real audio mode](bancada.py)**: uses the inemavox already installed on your computer to generate the speech and turn the bot's reply into text.
+- **[Report for each run](bancada.py)**: shows scene by scene whether it passed or failed, with the reason, the transcript, the timing, and both audio clips to listen to.
+- **[Connection to your bot](bancada.py)**: calls, in real mode, a program of yours that takes the audio to the bot and returns the reply, the actions, and the memory.
+- **[Reminder script](cenas/lembrete.yaml)**: gives you a two-line conversation, with a date correction and the expected result, to copy and adapt.
+
+**What else is included**
+
+- **[Example bot](bancada.py)**: responds to the reminder script with fixed rules, so you can try the test tool before connecting your own bot.
+- **[Build playbook](PLAYBOOK.en.md)**: teaches you to build the test tool starting from an empty folder, with two ready-made prompts to copy into your AI.
+- **[Automated tests](tests/test_bancada.py)**: check that the test tool catches a wrong date, a repeated action, and scenes with duplicate names, with no graphics card.
+- **[Measured runs](MEDICAO.md)**: shows the result and timing of two runs with real audio, including the one that failed and what was fixed.
+
 ## The process from start to finish
 
 1. 🧠 Clone the repository and install PyYAML in a virtual environment.
