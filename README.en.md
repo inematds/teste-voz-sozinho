@@ -10,6 +10,14 @@ A test harness for voice bot developers who need to replay a conversation after 
 
 **Three views** · [Roadmap in the guide](https://inematds.github.io/teste-voz-sozinho/guia/en/) · [Build playbook](PLAYBOOK.en.md) · Kit in this repository.
 
+## How much it costs
+
+The guide and the kit are free, and the test runs on your computer with no usage fees. The real voice test also runs on it, but it needs a graphics card, inemavox, and the model files already downloaded. You only pay separately if your bot uses a paid service or if you want to use a subscription AI.
+
+- **🧠 AI:** Optional: sets up the test tool or adapts your bot using the prompts in the playbook, in Claude Code or Codex. This uses your plan's limit.
+- **⚙️ Software, no AI:** The test, comparison, and report run without AI. In real audio mode, the voice and transcription use local AI models, without using your subscription.
+- **🔌 External service:** The test tool doesn't call any paid API. If the bot you connect uses an external service, that service may charge for usage. Check the price on the official website.
+
 ## What’s in the kit
 
 This kit helps you repeat the same conversation with your voice bot after every change and check that it remembered the right information. Here’s what you get:

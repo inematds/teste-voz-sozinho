@@ -500,6 +500,29 @@
 
 
 
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free, and the test runs on your computer with no usage fees. The real voice test also runs on it, but it needs a graphics card, inemavox, and the model files already downloaded. You only pay separately if your bot uses a paid service or if you want to use a subscription AI.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>Optional: sets up the test tool or adapts your bot using the prompts in the playbook, in Claude Code or Codex. This uses your plan's limit.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>The test, comparison, and report run without AI. In real audio mode, the voice and transcription use local AI models, without using your subscription.</p></div>
+<div class="cu-c"><h3>🔌 External service</h3><p>The test tool doesn't call any paid API. If the bot you connect uses an external service, that service may charge for usage. Check the price on the official website.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Run the test with silent audio and ready-made text</td><td data-l="Who does it">⚙️ Program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Copy the script and write the lines and the expected result</td><td data-l="Who does it">🙋 You</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Set up or adapt the test tool with the ready-made prompts (optional)</td><td data-l="Who does it">🧠 Your subscription AI</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model in your open session</td></tr>
+<tr><td data-l="Step">Generate the test speech in real audio mode</td><td data-l="Who does it">⚙️ Program with local AI</td><td data-l="What it uses">free, uses your graphics card</td><td data-l="Where to change the model">set in the code</td></tr>
+<tr><td data-l="Step">Send the audio to your bot and get the reply</td><td data-l="Who does it">🔌 Your bot, through the program you connect</td><td data-l="What it uses">may charge for usage</td><td data-l="Where to change the model"><code>--agent-cmd</code></td></tr>
+<tr><td data-l="Step">Turn the spoken reply into text in real audio mode</td><td data-l="Who does it">⚙️ Program with local AI</td><td data-l="What it uses">free, uses your graphics card</td><td data-l="Where to change the model"><code>--whisper</code></td></tr>
+<tr><td data-l="Step">Compare with the expected reply and create the report</td><td data-l="Who does it">⚙️ Program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Open the report and listen to both recordings</td><td data-l="Who does it">🙋 You</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+</table></div>
+<p class="cu-n">The <code>--agent-cmd</code> option chooses the program that talks to your bot. The bot's model and cost depend on the bot itself, and each repeated scene counts as a new use.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you install</p>
 <h2>What you need to run the kit</h2>

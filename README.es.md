@@ -10,6 +10,14 @@ Un banco de pruebas para quienes crean bots de voz y necesitan repetir una conve
 
 **Tres perspectivas** · [Hoja de ruta en la guía](https://inematds.github.io/teste-voz-sozinho/guia/es/) · [Manual de implementación](PLAYBOOK.es.md) · Kit en este repositorio.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y la prueba se ejecuta en tu computadora sin cobro por uso. La prueba con voz real también se ejecuta en ella, pero requiere tarjeta gráfica, inemavox y modelos ya descargados. Solo pagas aparte si tu bot usa un servicio de pago o si quieres usar una IA por suscripción.
+
+- **🧠 IA:** Opcional: arma el banco de pruebas o adapta tu bot con las instrucciones del playbook, en Claude Code o Codex. Esto consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** La prueba, la comparación y el informe se ejecutan sin IA. En el modo real, la voz y la transcripción usan modelos de IA locales, sin gastar tu suscripción.
+- **🔌 Servicio externo:** El banco de pruebas no llama a ninguna API de pago. Si el bot que conectas usa un servicio externo, este puede cobrar por uso. Revisa el precio en el sitio oficial.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a repetir la misma conversación con tu bot de voz después de cada cambio y ver si guardó la información correcta. Para eso, recibes lo siguiente:

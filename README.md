@@ -10,6 +10,14 @@ Uma bancada para quem cria bots de voz e precisa repetir uma conversa depois de 
 
 **Três visões** · [Roadmap no guia](https://inematds.github.io/teste-voz-sozinho/guia/) · [Playbook de construção](PLAYBOOK.md) · Kit neste repositório.
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e o ensaio roda no seu computador sem cobrança por uso. O teste com voz real também roda nele, mas exige placa gráfica, inemavox e modelos já baixados. Você só paga à parte se o seu bot usar serviço pago ou se quiser usar uma IA por assinatura.
+
+- **🧠 IA:** Opcional: monta a bancada ou adapta seu bot com os pedidos do playbook, no Claude Code ou Codex. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Ensaio, comparação e relatório rodam sem IA. No modo real, a voz e a transcrição usam modelos de IA locais, sem gastar assinatura.
+- **🔌 Serviço externo:** A bancada não chama API paga. Se o bot que você conectar usar um serviço externo, ele pode cobrar por uso. Confira o preço no site oficial.
+
 ## O que vem no kit
 
 Este kit serve para repetir a mesma conversa com o seu bot de voz a cada mudança e ver se ele guardou a informação certa. Para isso, você recebe:
